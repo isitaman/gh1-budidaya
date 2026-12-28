@@ -7,6 +7,7 @@ import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { ToastProvider } from './components/ToastProvider';
 import MasterPage from './features/master/MasterPage';
 import MonitoringPage from './features/monitoring/MonitoringPage';
+import DistribusiPage from './features/distribusi/DistribusiPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
@@ -30,7 +31,7 @@ function Gate() {
       <Routes>
         <Route path="/" element={<Navigate to="/monitoring" replace />} />
         <Route path="/monitoring" element={<MonitoringPage />} />
-        <Route path="/distribusi" element={<Placeholder title="Distribusi" />} />
+        <Route path="/distribusi" element={<DistribusiPage />} />
         <Route path="/penerimaan" element={<Placeholder title="Penerimaan" />} />
         <Route path="/perpindahan" element={<Placeholder title="Perpindahan" />} />
         <Route path="/splitting" element={<Placeholder title="Splitting" />} />
