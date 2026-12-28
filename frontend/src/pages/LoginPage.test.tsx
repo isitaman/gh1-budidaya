@@ -7,6 +7,7 @@ import LoginPage from './LoginPage';
 afterEach(() => {
   vi.unstubAllGlobals();
   sessionStorage.clear();
+  localStorage.clear();
 });
 
 describe('LoginPage', () => {

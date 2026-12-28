@@ -1,28 +1,37 @@
 import { createContext, useContext, useEffect, useMemo, useRef, useState } from 'react';
-import { onAuthError, setTokenProvider } from '../api/client';
-import { decodeJwtPayload, tokenMasihValid } from './auth-core';
+import { ApiError, onAuthError, post, setTokenProvider } from '../api/client';
+import { decodeJwtPayload } from './auth-core';
 
 export type AuthUser = { email: string; nama: string; credential: string };
 
 type AuthContextValue = {
   user: AuthUser | null;
   authNotice: string;
-  login: (credential: string) => void;
+  login: (credential: string) => Promise<void>;
   logout: () => void;
 };
 
-const STORAGE_KEY = 'bt_token';
+type Sesi = { token: string; email: string; nama: string };
+
+// Sesi backend (HMAC, tanpa kedaluwarsa) disimpan permanen di perangkat.
+const STORAGE_KEY = 'bt_sesi';
+const LEGACY_KEY = 'bt_token';
 const AuthContext = createContext<AuthContextValue | null>(null);
 
 function bacaSesi(): AuthUser | null {
-  const token = sessionStorage.getItem(STORAGE_KEY);
-  if (!token || !tokenMasihValid(token, Date.now())) {
-    sessionStorage.removeItem(STORAGE_KEY);
-    return null;
+  sessionStorage.removeItem(LEGACY_KEY);
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw) as Sesi;
+    if (s && typeof s.token === 'string' && s.token && typeof s.email === 'string' && s.email) {
+      return { email: s.email, nama: s.nama || s.email, credential: s.token };
+    }
+  } catch {
+    /* data rusak: anggap belum login */
   }
-  const p = decodeJwtPayload(token);
-  if (!p?.email) return null;
-  return { email: p.email, nama: p.name || p.email, credential: token };
+  localStorage.removeItem(STORAGE_KEY);
+  return null;
 }
 
 export function AuthProvider({ children }: { children: React.ReactNode }) {
@@ -39,27 +48,42 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
         setAuthNotice('Akun Google Anda tidak terdaftar atau tidak aktif. Hubungi admin.');
       }
       tokenRef.current = null;
-      sessionStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(STORAGE_KEY);
       setUser(null);
     });
     return () => onAuthError(null);
   }, []);
 
-  const login = (credential: string) => {
+  const login = async (credential: string) => {
     const p = decodeJwtPayload(credential);
     if (!p?.email) {
       setAuthNotice('Token login tidak valid. Coba lagi.');
       return;
     }
-    tokenRef.current = credential;
-    sessionStorage.setItem(STORAGE_KEY, credential);
-    setAuthNotice('');
-    setUser({ email: p.email, nama: p.name || p.email, credential });
+    try {
+      const res = await post<{ token: string; email: string }>('login', { credential });
+      if (!res?.token) throw new Error('Server tidak mengembalikan sesi login.');
+      const email = res.email || p.email;
+      const nama = p.name || email;
+      const sesi: Sesi = { token: res.token, email, nama };
+      tokenRef.current = res.token;
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(sesi));
+      setAuthNotice('');
+      setUser({ email, nama, credential: res.token });
+    } catch (err) {
+      if (err instanceof ApiError && err.code === 'AKSES_DITOLAK') {
+        setAuthNotice('Akun Google Anda tidak terdaftar atau tidak aktif. Hubungi admin.');
+      } else if (err instanceof ApiError && err.code === 'TOKEN_KEDALUWARSA') {
+        setAuthNotice('Token login tidak valid atau kedaluwarsa. Coba lagi.');
+      } else {
+        setAuthNotice(err instanceof Error ? err.message : 'Gagal masuk. Coba lagi.');
+      }
+    }
   };
 
   const logout = () => {
     tokenRef.current = null;
-    sessionStorage.removeItem(STORAGE_KEY);
+    localStorage.removeItem(STORAGE_KEY);
     try { window.google?.accounts.id.disableAutoSelect(); } catch { /* GIS belum termuat */ }
     setUser(null);
   };

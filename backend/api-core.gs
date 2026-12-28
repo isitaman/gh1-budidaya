@@ -3,7 +3,7 @@
  * Respons selalu {ok:true,data} atau {ok:false,error:{code,message}}.
  */
 const API_ACTIONS = [
-  'ping',
+  'ping', 'login',
   'getMasterData', 'getWadahTanamAktif',
   'tambahFase', 'ubahFase', 'hapusFase',
   'tambahPot', 'ubahPot', 'hapusPot',

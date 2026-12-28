@@ -7,7 +7,7 @@ function doPost(e) {
   if (e && e.postData && e.postData.contents) body = e.postData.contents;
   else if (e && e.parameter) body = e.parameter;
   const hasil = prosesApi_(body, {
-    authExempt: ['ping'],
+    authExempt: ['ping', 'login'],
     handlers: apiHandlers_(),
     verifyToken: verifyToken_
   });
@@ -22,6 +22,7 @@ function outputJson_(obj) {
 function apiHandlers_() {
   return {
     ping: function () { return { pong: true, time: Date.now() }; },
+    login: function (p) { return loginGoogle_(p.credential); },
     getMasterData: function () { return getMasterData(); },
     getWadahTanamAktif: function () { return getWadahTanamAktif(); },
     tambahFase: function (p) { return tambahFase(p.nama); },

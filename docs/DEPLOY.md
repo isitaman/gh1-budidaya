@@ -6,8 +6,12 @@ Frontend **tidak pernah** mengakses Spreadsheet langsung. Semua request API memb
 - Repo: `isitaman/gh1-budidaya` (`https://github.com/isitaman/gh1-budidaya.git`)
 - Script Apps Script: `1T80UNcfseAZl_x8zoYZrLRpjKKwXTtqkusJWtiUJ4qNvmk-anixOXSmV`
 - Spreadsheet: `1BPawon7QpQA9XJUieWZtaz3Yb_opnsvZz__3goiTWZo`
-- Deployment API saat ini: `AKfycby2I3jKp53mxpu5MF7SkF3GoF42jofDfHeaxBayq_TK4Ca-0v_2A3tnmOgGFHohnsQ`
+- Deployment API saat ini: `AKfycby2I3jKp53mxpu5MF7SkF3GoF42jofDfHeaxBayq_TK4Ca-0v_2A3tnmOgGFHohnsQ` (@5, sesi permanen)
   (URL `/exec`: `https://script.google.com/macros/s/AKfycby2I3jKp53mxpu5MF7SkF3GoF42jofDfHeaxBayq_TK4Ca-0v_2A3tnmOgGFHohnsQ/exec`)
+
+## Sesi login
+
+Login Google cukup sekali per perangkat. Action `login` memverifikasi ID token Google + whitelist `Master Users`, lalu server menerbitkan token sesi HMAC tanpa kedaluwarsa (secret otomatis dibuat di Script Property `SESSION_SECRET`). Frontend menyimpannya di `localStorage` (`bt_sesi`), sehingga refresh/tutup browser tidak meminta login ulang. Mencabut akses: kosongkan/nonaktifkan kolom `Aktif` user di `Master Users` (berlaku pada request berikutnya) atau minta user klik Keluar di perangkatnya.
 
 ## 1. Google Cloud — OAuth Web Client ID
 

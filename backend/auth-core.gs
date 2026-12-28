@@ -14,6 +14,15 @@ function emailAktif_(rows, email) {
   return false;
 }
 
+function sesiSignatureCocok_(a, b) {
+  const x = String(a == null ? '' : a);
+  const y = String(b == null ? '' : b);
+  if (x.length === 0 || x.length !== y.length) return false;
+  let beda = 0;
+  for (let i = 0; i < x.length; i++) beda |= x.charCodeAt(i) ^ y.charCodeAt(i);
+  return beda === 0;
+}
+
 function tokenKey_(token) {
   let h = 0x811c9dc5;
   const s = String(token == null ? '' : token);

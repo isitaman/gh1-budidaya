@@ -3,7 +3,14 @@ const path = require('path');
 const assert = require('assert');
 
 const src = fs.readFileSync(path.join(__dirname, '..', 'auth-core.gs'), 'utf8');
-const auth = new Function(src + '\nreturn {emailAktif_, tokenKey_, validasiKlaim_};')();
+const auth = new Function(src + '\nreturn {emailAktif_, tokenKey_, validasiKlaim_, sesiSignatureCocok_};')();
+
+// sesiSignatureCocok_
+assert.strictEqual(auth.sesiSignatureCocok_('abc123', 'abc123'), true);
+assert.strictEqual(auth.sesiSignatureCocok_('abc123', 'abc124'), false);
+assert.strictEqual(auth.sesiSignatureCocok_('abc', 'abcd'), false);
+assert.strictEqual(auth.sesiSignatureCocok_('', ''), false);
+assert.strictEqual(auth.sesiSignatureCocok_(null, null), false);
 
 // emailAktif_
 const rows = [
