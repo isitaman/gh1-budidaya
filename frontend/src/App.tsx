@@ -8,6 +8,8 @@ import { ToastProvider } from './components/ToastProvider';
 import MasterPage from './features/master/MasterPage';
 import MonitoringPage from './features/monitoring/MonitoringPage';
 import DistribusiPage from './features/distribusi/DistribusiPage';
+import PenerimaanPage from './features/penerimaan/PenerimaanPage';
+import PerpindahanPage from './features/perpindahan/PerpindahanPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
@@ -32,8 +34,8 @@ function Gate() {
         <Route path="/" element={<Navigate to="/monitoring" replace />} />
         <Route path="/monitoring" element={<MonitoringPage />} />
         <Route path="/distribusi" element={<DistribusiPage />} />
-        <Route path="/penerimaan" element={<Placeholder title="Penerimaan" />} />
-        <Route path="/perpindahan" element={<Placeholder title="Perpindahan" />} />
+        <Route path="/penerimaan" element={<PenerimaanPage />} />
+        <Route path="/perpindahan" element={<PerpindahanPage />} />
         <Route path="/splitting" element={<Placeholder title="Splitting" />} />
         <Route path="/stokkeluar" element={<Placeholder title="Stok Keluar Lain" />} />
         <Route path="/opname" element={<Placeholder title="Opname" />} />
