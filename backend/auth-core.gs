@@ -27,10 +27,13 @@ function tokenKey_(token) {
 function validasiKlaim_(klaim, clientId, nowSec) {
   if (!klaim || typeof klaim !== 'object') throw new Error('TOKEN_KEDALUWARSA');
   if (!klaim.email || typeof klaim.email !== 'string') throw new Error('TOKEN_KEDALUWARSA');
-  if (typeof klaim.exp !== 'number' || !isFinite(klaim.exp)) throw new Error('TOKEN_KEDALUWARSA');
+  // endpoint tokeninfo mengembalikan exp & email_verified sebagai string
+  if (klaim.exp === undefined || klaim.exp === null || klaim.exp === '') throw new Error('TOKEN_KEDALUWARSA');
+  const exp = Number(klaim.exp);
+  if (!isFinite(exp)) throw new Error('TOKEN_KEDALUWARSA');
   if (typeof klaim.aud !== 'string') throw new Error('TOKEN_KEDALUWARSA');
   if (klaim.aud !== clientId) throw new Error('AKSES_DITOLAK');
-  if (klaim.email_verified !== true) throw new Error('AKSES_DITOLAK');
-  if (klaim.exp <= nowSec) throw new Error('TOKEN_KEDALUWARSA');
+  if (klaim.email_verified !== true && String(klaim.email_verified).toLowerCase() !== 'true') throw new Error('AKSES_DITOLAK');
+  if (exp <= nowSec) throw new Error('TOKEN_KEDALUWARSA');
   return { email: String(klaim.email).trim().toLowerCase() };
 }

@@ -36,6 +36,9 @@ assert.notStrictEqual(k1, k3);
 const now = 1700000000;
 const ok = { aud: 'cid', email: 'a@b.c', email_verified: true, exp: now + 300 };
 assert.deepStrictEqual(auth.validasiKlaim_(ok, 'cid', now), { email: 'a@b.c' });
+// tokeninfo mengembalikan exp & email_verified sebagai string
+const okStr = { aud: 'cid', email: ' A@B.C ', email_verified: 'true', exp: String(now + 300) };
+assert.deepStrictEqual(auth.validasiKlaim_(okStr, 'cid', now), { email: 'a@b.c' });
 
 function err(fn, msg) {
   assert.throws(fn, function (e) { return e.message === msg; });
@@ -43,10 +46,14 @@ function err(fn, msg) {
 err(() => auth.validasiKlaim_(null, 'cid', now), 'TOKEN_KEDALUWARSA');
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true, exp: now - 1 }, 'cid', now), 'TOKEN_KEDALUWARSA');
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true, exp: now }, 'cid', now), 'TOKEN_KEDALUWARSA');
+err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: 'true', exp: String(now) }, 'cid', now), 'TOKEN_KEDALUWARSA');
+err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true, exp: 'abc' }, 'cid', now), 'TOKEN_KEDALUWARSA');
 err(() => auth.validasiKlaim_({ aud: 'lain', email: 'a@b.c', email_verified: true, exp: now + 99 }, 'cid', now), 'AKSES_DITOLAK');
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: false, exp: now + 99 }, 'cid', now), 'AKSES_DITOLAK');
-err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: 'true', exp: now + 99 }, 'cid', now), 'AKSES_DITOLAK');
+err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: 'false', exp: now + 99 }, 'cid', now), 'AKSES_DITOLAK');
+err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: 'ya', exp: now + 99 }, 'cid', now), 'AKSES_DITOLAK');
 err(() => auth.validasiKlaim_({ aud: 'cid', email_verified: true, exp: now + 99 }, 'cid', now), 'TOKEN_KEDALUWARSA');
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true }, 'cid', now), 'TOKEN_KEDALUWARSA');
+err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true, exp: '' }, 'cid', now), 'TOKEN_KEDALUWARSA');
 
 console.log('OK auth-core');
