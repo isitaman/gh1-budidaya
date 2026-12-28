@@ -1,15 +1,3 @@
-function doGet() {
-  return HtmlService.createTemplateFromFile('index')
-    .evaluate()
-    .setTitle('Budidaya Terpadu')
-    .addMetaTag('viewport', 'width=device-width, initial-scale=1.0')
-    .setXFrameOptionsMode(HtmlService.XFrameOptionsMode.ALLOWALL);
-}
-
-function include(nama) {
-  return HtmlService.createHtmlOutputFromFile(nama).getContent();
-}
-
 /**
  * Jalankan manual dari editor sekali (atau setiap reset data).
  * - Pastikan semua sheet + header baru ada.
