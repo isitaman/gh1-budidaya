@@ -25,7 +25,7 @@ const API_ACTIONS = [
   'getStokData', 'getKatalogList'
 ];
 
-const POLA_VALIDASI = ['Kode tidak ditemukan', 'wajib', 'harus', 'tidak valid', 'melebihi', 'tidak boleh', 'sudah ada', 'tidak ditemukan'];
+const POLA_VALIDASI = ['Kode tidak ditemukan', 'wajib', 'harus', 'tidak valid', 'melebihi', 'tidak boleh', 'sudah ada', 'tidak ditemukan', 'terlalu banyak'];
 
 function kodeError_(msg) {
   const m = String(msg == null ? '' : msg).trim();

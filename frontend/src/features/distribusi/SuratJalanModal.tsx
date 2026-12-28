@@ -32,7 +32,7 @@ export default function SuratJalanModal({ open, title, html, busy, onClose, onDo
       }
     >
       {html ? (
-        <iframe ref={frame} title="Pratinjau Surat Jalan" srcDoc={html} className="h-[64vh] w-full rounded-lg border border-line bg-white" />
+        <iframe ref={frame} title="Pratinjau Surat Jalan" srcDoc={html} sandbox="allow-same-origin" referrerPolicy="no-referrer" className="h-[64vh] w-full rounded-lg border border-line bg-white" />
       ) : (
         <p className="py-6 text-center text-[12.5px] text-mist">Memuat pratinjau…</p>
       )}

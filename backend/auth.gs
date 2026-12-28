@@ -59,7 +59,16 @@ function verifikasiSession_(t) {
   return { email: email };
 }
 
+function cekBatasLogin_() {
+  const cache = CacheService.getScriptCache();
+  const key = 'rl_login';
+  const n = Number(cache.get(key) || 0) + 1;
+  cache.put(key, String(n), 600);
+  if (n > 30) throw new Error('Terlalu banyak percobaan login. Coba lagi beberapa menit lagi.');
+}
+
 function loginGoogle_(credential) {
+  cekBatasLogin_();
   const hasil = verifyTokenGoogle_(credential);
   return { token: buatSessionToken_(hasil.email), email: hasil.email };
 }

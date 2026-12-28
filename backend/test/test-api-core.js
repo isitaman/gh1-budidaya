@@ -84,6 +84,7 @@ assert.strictEqual(api.kodeError_('Fase wajib diisi'), 'VALIDASI');
 assert.strictEqual(api.kodeError_('Kode tidak ditemukan di LIST'), 'VALIDASI');
 assert.strictEqual(api.kodeError_('Qty melebihi batas'), 'VALIDASI');
 assert.strictEqual(api.kodeError_('Token wajib diisi'), 'VALIDASI');
+assert.strictEqual(api.kodeError_('Terlalu banyak percobaan login. Coba lagi.'), 'VALIDASI');
 
 // registry actions lengkap
 const wajib = ['ping', 'getMasterData', 'getWadahTanamAktif', 'tambahFase', 'ubahFase', 'hapusFase', 'tambahPot', 'ubahPot', 'hapusPot', 'tambahMedia', 'ubahMedia', 'hapusMedia', 'tambahWadah', 'hapusWadah', 'getRiwayatDistribusi', 'simpanDistribusi', 'gantiDistribusi', 'hapusDistribusi', 'generateSuratJalanHtml', 'downloadSuratJalanPdf', 'getNotaList', 'getDistribusiByNota', 'simpanValidasi', 'getRiwayatPerpindahan', 'simpanPerpindahan', 'gantiPerpindahan', 'hapusPerpindahan', 'hapusPerpindahanBaris', 'getRiwayatSplit', 'simpanSplit', 'gantiSplit', 'hapusSplit', 'getStokByKodeWadah', 'getRiwayatStokKeluar', 'simpanStokKeluar', 'ubahStokKeluar', 'hapusStokKeluar', 'getDashboardOpname', 'getStokSistem', 'simpanOpnameMassal', 'getRiwayatOpname', 'ubahOpname', 'hapusOpname', 'getStokMinus', 'simpanPenyesuaian', 'setujuiPenyesuaian', 'getRiwayatPenyesuaian', 'ubahPenyesuaian', 'hapusPenyesuaian', 'getRiwayatKode', 'getDaftarKode', 'updateRingkasanStok', 'getStokData', 'getKatalogList'];

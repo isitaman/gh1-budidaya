@@ -63,4 +63,12 @@ err(() => auth.validasiKlaim_({ aud: 'cid', email_verified: true, exp: now + 99 
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true }, 'cid', now), 'TOKEN_KEDALUWARSA');
 err(() => auth.validasiKlaim_({ aud: 'cid', email: 'a@b.c', email_verified: true, exp: '' }, 'cid', now), 'TOKEN_KEDALUWARSA');
 
+// cekBatasLogin_ (auth.gs) dengan CacheService tiruan
+const authGsSrc = fs.readFileSync(path.join(__dirname, '..', 'auth.gs'), 'utf8');
+const store = {};
+const CacheService = { getScriptCache: () => ({ get: k => (k in store ? store[k] : null), put: (k, v) => { store[k] = v; } }) };
+const authGs = new Function('CacheService', authGsSrc + '\nreturn {cekBatasLogin_};')(CacheService);
+for (let i = 0; i < 30; i++) authGs.cekBatasLogin_();
+err(() => authGs.cekBatasLogin_(), 'Terlalu banyak percobaan login. Coba lagi beberapa menit lagi.');
+
 console.log('OK auth-core');
