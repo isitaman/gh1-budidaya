@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from 'vitest';
 import { ApiError, onAuthError, post, setTokenProvider } from './client';
+import { API_URL } from '../config';
 
 function mockFetch(body: unknown, ok = true) {
   const fn = vi.fn().mockResolvedValue({
@@ -25,7 +26,7 @@ describe('api client', () => {
     expect(data).toEqual({ fase: ['Seedling'] });
     expect(f).toHaveBeenCalledTimes(1);
     const [url, init] = f.mock.calls[0];
-    expect(url).toContain('/exec');
+    expect(url).toBe(API_URL);
     expect(init.method).toBe('POST');
     expect(init.headers['Content-Type']).toBe('text/plain;charset=utf-8');
     expect(JSON.parse(init.body)).toEqual({ action: 'getMasterData', token: 'tok-1', payload: { x: 1 } });

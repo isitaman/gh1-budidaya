@@ -1,21 +1,55 @@
-import { HashRouter } from 'react-router-dom';
+import { HashRouter, Navigate, Route, Routes } from 'react-router-dom';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import AppShell from './components/AppShell';
 import Sprite from './components/Sprite';
+import LoginPage from './pages/LoginPage';
+import { AuthProvider, useAuth } from './auth/AuthProvider';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
 });
 
-/** Placeholder sebelum AuthProvider (Task 6). */
+function Placeholder({ title }: { title: string }) {
+  return (
+    <div>
+      <p className="micro mb-0.5">Modul</p>
+      <h1 className="font-heading text-xl font-extrabold tracking-tight">{title}</h1>
+      <div className="card mt-4 p-5 text-[12.5px] text-mist">Halaman ini sedang disiapkan.</div>
+    </div>
+  );
+}
+
+function Gate() {
+  const { user, logout } = useAuth();
+  if (!user) return <LoginPage />;
+  return (
+    <AppShell user={{ email: user.email, nama: user.nama }} onLogout={logout}>
+      <Routes>
+        <Route path="/" element={<Navigate to="/monitoring" replace />} />
+        <Route path="/monitoring" element={<Placeholder title="Monitoring Stok" />} />
+        <Route path="/distribusi" element={<Placeholder title="Distribusi" />} />
+        <Route path="/penerimaan" element={<Placeholder title="Penerimaan" />} />
+        <Route path="/perpindahan" element={<Placeholder title="Perpindahan" />} />
+        <Route path="/splitting" element={<Placeholder title="Splitting" />} />
+        <Route path="/stokkeluar" element={<Placeholder title="Stok Keluar Lain" />} />
+        <Route path="/opname" element={<Placeholder title="Opname" />} />
+        <Route path="/minus" element={<Placeholder title="Stok Minus" />} />
+        <Route path="/riwayat" element={<Placeholder title="Riwayat Kode" />} />
+        <Route path="/master" element={<Placeholder title="Master Data" />} />
+        <Route path="*" element={<Navigate to="/monitoring" replace />} />
+      </Routes>
+    </AppShell>
+  );
+}
+
 export default function App() {
   return (
     <QueryClientProvider client={queryClient}>
       <Sprite />
       <HashRouter>
-        <AppShell user={{ email: 'demo@javina.id', nama: 'Demo' }} onLogout={() => undefined}>
-          <div className="card p-5 text-[12.5px] text-mist">Pilih modul di sidebar.</div>
-        </AppShell>
+        <AuthProvider>
+          <Gate />
+        </AuthProvider>
       </HashRouter>
     </QueryClientProvider>
   );
