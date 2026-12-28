@@ -82,7 +82,7 @@ describe('MinusPage', () => {
     baseMock();
     renderPage();
     const user = userEvent.setup();
-    await screen.findByText('K1');
+    await screen.findByRole('button', { name: 'Setujui penyesuaian K1 12' });
     expect(screen.getAllByRole('button', { name: /^Setujui penyesuaian/ })).toHaveLength(1);
     expect(screen.queryByRole('button', { name: 'Setujui penyesuaian K2 5' })).not.toBeInTheDocument();
     expect(screen.queryByRole('button', { name: 'Edit penyesuaian K2 5' })).not.toBeInTheDocument();
