@@ -7,7 +7,7 @@ Arsitektur: **frontend React (Vite + TypeScript + Tailwind, GitHub Pages)** → 
 ## Struktur
 
 - `backend/` — Apps Script (`Api.gs`, `auth.gs`, `api-core.gs`, `auth-core.gs`, + modul domain v1); tes Node di `backend/test/`; manifest `appsscript.json`.
-- `frontend/` — React 18, Vite 5 (`base: '/budidaya-terpadu/'`), Tailwind 3.4 (token/komponen/aset dari template JAVINA), TanStack Query 5, React Router 6 (`HashRouter`), Vitest + Testing Library.
+- `frontend/` — React 18, Vite 5 (`base: '/gh1-budidaya/'`), Tailwind 3.4 (token/komponen/aset dari template JAVINA), TanStack Query 5, React Router 6 (`HashRouter`), Vitest + Testing Library.
   - `src/api/client.ts` — satu-satunya tempat `fetch` ke API.
   - `src/auth/` — Google Sign-In + AuthProvider (token di sessionStorage, auto-logout saat `TOKEN_KEDALUWARSA`/`AKSES_DITOLAK`).
   - `src/features/<modul>/` — 10 modul: monitoring, distribusi, penerimaan, perpindahan, splitting, stokkeluar, opname, minus, riwayat, master.

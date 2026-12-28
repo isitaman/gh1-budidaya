@@ -3,7 +3,7 @@
 Arsitektur: frontend React (GitHub Pages) → API JSON Apps Script (`/exec`) → Spreadsheet.
 Frontend **tidak pernah** mengakses Spreadsheet langsung. Semua request API membawa ID token Google di body.
 
-- Repo: `budidaya-terpadu/`
+- Repo: `isitaman/gh1-budidaya` (`https://github.com/isitaman/gh1-budidaya.git`)
 - Script Apps Script: `1T80UNcfseAZl_x8zoYZrLRpjKKwXTtqkusJWtiUJ4qNvmk-anixOXSmV`
 - Spreadsheet: `1BPawon7QpQA9XJUieWZtaz3Yb_opnsvZz__3goiTWZo`
 - Deployment API saat ini: `AKfycby2I3jKp53mxpu5MF7SkF3GoF42jofDfHeaxBayq_TK4Ca-0v_2A3tnmOgGFHohnsQ`
@@ -14,7 +14,7 @@ Frontend **tidak pernah** mengakses Spreadsheet langsung. Semua request API memb
 1. Buka Google Cloud Console → APIs & Services → Credentials → **Create Credentials → OAuth client ID**.
 2. Application type: **Web application**. Name: `Budidaya Terpadu Web`.
 3. Authorized JavaScript origins:
-   - `https://<gh-user>.github.io` (origin saja, tanpa path `/budidaya-terpadu/`)
+   - `https://isitaman.github.io` (origin saja, tanpa path `/gh1-budidaya/`)
    - `http://localhost:5173` (untuk pengembangan lokal)
 4. Authorized redirect URIs: tidak diperlukan untuk Google Identity Services (GIS) tombol popup.
 5. Simpan **Client ID** (berakhiran `.apps.googleusercontent.com`). Tidak ada client secret yang dibutuhkan.
@@ -44,11 +44,11 @@ Frontend **tidak pernah** mengakses Spreadsheet langsung. Semua request API memb
 
 ## 3. Frontend GitHub Pages
 
-1. Buat repo GitHub `budidaya-terpadu` (public atau private; **tanpa rahasia** — Client ID bukan rahasia, token tidak disimpan di repo).
+1. Buat repo GitHub `isitaman/gh1-budidaya` (public atau private; **tanpa rahasia** — Client ID bukan rahasia, token tidak disimpan di repo).
 2. Push repo lokal:
    ```powershell
    cd budidaya-terpadu
-   git remote add origin https://github.com/<gh-user>/budidaya-terpadu.git
+   git remote add origin https://github.com/isitaman/gh1-budidaya.git
    git push -u origin main
    ```
 3. Set GitHub Actions Variables (Settings → Secrets and variables → Actions → Variables):
@@ -56,7 +56,7 @@ Frontend **tidak pernah** mengakses Spreadsheet langsung. Semua request API memb
    - `VITE_GOOGLE_CLIENT_ID` = Client ID dari langkah 1
 4. Aktifkan GitHub Pages: Settings → Pages → Build and deployment → Source: **GitHub Actions**.
 5. Workflow `.github/workflows/ci-pages.yml` otomatis menjalankan `npm ci && npm test && npm run build` lalu deploy `frontend/dist` pada push ke `main`.
-6. URL aplikasi: `https://<gh-user>.github.io/budidaya-terpadu/`.
+6. URL aplikasi: `https://isitaman.github.io/gh1-budidaya/`.
 
 ### Pengembangan lokal
 
@@ -65,7 +65,7 @@ cd budidaya-terpadu/frontend
 Copy-Item .env.example .env
 # isi VITE_GOOGLE_CLIENT_ID di .env
 npm install
-npm run dev      # http://localhost:5173/budidaya-terpadu/
+npm run dev      # http://localhost:5173/gh1-budidaya/
 npm test
 npm run build
 ```

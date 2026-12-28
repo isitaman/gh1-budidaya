@@ -2,7 +2,7 @@ import { defineConfig } from 'vitest/config';
 import react from '@vitejs/plugin-react';
 
 export default defineConfig({
-  base: '/budidaya-terpadu/',
+  base: '/gh1-budidaya/',
   plugins: [react()],
   test: {
     environment: 'jsdom',
