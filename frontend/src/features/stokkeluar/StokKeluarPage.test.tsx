@@ -81,8 +81,9 @@ describe('StokKeluarPage', () => {
     });
     renderPage();
     const user = userEvent.setup();
-    await screen.findByText('SK-1');
+    await screen.findByText('SK-6');
     const before = mockPost.mock.calls.filter(c => c[0] === 'getRiwayatStokKeluar').length;
+    await user.click(screen.getByRole('button', { name: 'Berikutnya' }));
     await user.click(screen.getByRole('button', { name: 'Edit K1 SK-1' }));
     const dialog = await screen.findByRole('dialog');
     await user.click(within(dialog).getByRole('button', { name: /Simpan Perubahan/ }));
@@ -97,15 +98,15 @@ describe('StokKeluarPage', () => {
     baseMock();
     renderPage();
     const user = userEvent.setup();
-    await screen.findByText('SK-1');
+    await screen.findByText('SK-6');
     await user.click(screen.getByRole('button', { name: 'Berikutnya' }));
-    await user.click(screen.getByRole('button', { name: 'Hapus K6 SK-6' }));
+    await user.click(screen.getByRole('button', { name: 'Hapus K1 SK-1' }));
     const dialog = await screen.findByRole('dialog');
     await user.click(within(dialog).getByRole('button', { name: 'Hapus' }));
     await waitFor(() => {
       expect(mockPost).toHaveBeenCalledWith('hapusStokKeluar', {
-        rowIndex: 15,
-        lama: { kode: 'K6', wadah: 'Wadah A', noRef: 'SK-6' }
+        rowIndex: 10,
+        lama: { kode: 'K1', wadah: 'Wadah A', noRef: 'SK-1' }
       });
     });
   });
