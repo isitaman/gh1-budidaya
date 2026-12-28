@@ -1,0 +1,36 @@
+/**
+ * Logika auth murni (Tanpa UrlFetchApp/CacheService) agar bisa diuji Node.
+ */
+function emailAktif_(rows, email) {
+  const target = String(email == null ? '' : email).trim().toLowerCase();
+  if (!target || !Array.isArray(rows)) return false;
+  const aktif = ['ya', 'true', '1', 'aktif', 'yes'];
+  for (let i = 0; i < rows.length; i++) {
+    const r = rows[i] || [];
+    if (String(r[0] == null ? '' : r[0]).trim().toLowerCase() !== target) continue;
+    const a = String(r[2] == null ? '' : r[2]).trim().toLowerCase();
+    return aktif.indexOf(a) >= 0;
+  }
+  return false;
+}
+
+function tokenKey_(token) {
+  let h = 0x811c9dc5;
+  const s = String(token == null ? '' : token);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return ('00000000' + h.toString(16)).slice(-8);
+}
+
+function validasiKlaim_(klaim, clientId, nowSec) {
+  if (!klaim || typeof klaim !== 'object') throw new Error('TOKEN_KEDALUWARSA');
+  if (!klaim.email || typeof klaim.email !== 'string') throw new Error('TOKEN_KEDALUWARSA');
+  if (typeof klaim.exp !== 'number' || !isFinite(klaim.exp)) throw new Error('TOKEN_KEDALUWARSA');
+  if (typeof klaim.aud !== 'string') throw new Error('TOKEN_KEDALUWARSA');
+  if (klaim.aud !== clientId) throw new Error('AKSES_DITOLAK');
+  if (klaim.email_verified !== true) throw new Error('AKSES_DITOLAK');
+  if (klaim.exp <= nowSec) throw new Error('TOKEN_KEDALUWARSA');
+  return { email: String(klaim.email).trim().toLowerCase() };
+}
