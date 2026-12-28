@@ -38,9 +38,12 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   const [user, setUser] = useState<AuthUser | null>(bacaSesi);
   const [authNotice, setAuthNotice] = useState('');
   const tokenRef = useRef<string | null>(user?.credential ?? null);
+  // Daftarkan token secara sinkron saat render: efek anak (query) berjalan
+  // sebelum efek AuthProvider, jadi token harus sudah siap sebelum request pertama.
+  tokenRef.current = user?.credential ?? null;
+  setTokenProvider(() => tokenRef.current);
 
   useEffect(() => {
-    setTokenProvider(() => tokenRef.current);
     onAuthError(err => {
       if (err.code === 'TOKEN_KEDALUWARSA') {
         setAuthNotice('Sesi login berakhir. Silakan masuk lagi dengan Google.');
