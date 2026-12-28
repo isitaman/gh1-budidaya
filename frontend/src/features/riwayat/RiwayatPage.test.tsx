@@ -47,7 +47,7 @@ describe('RiwayatPage', () => {
     baseMock();
     renderPage();
     const user = userEvent.setup();
-    await screen.findByRole('option', { name: 'K1' });
+    await waitFor(() => expect(document.querySelector('#katalog-riwayat option')).not.toBeNull());
     await user.type(screen.getByLabelText('Kode Produk'), 'ZZZ');
     await user.click(screen.getByRole('button', { name: /Tampilkan/ }));
     expect(await screen.findByRole('alert')).toHaveTextContent(/Kode tidak ditemukan di katalog/);
@@ -58,7 +58,7 @@ describe('RiwayatPage', () => {
     baseMock();
     renderPage();
     const user = userEvent.setup();
-    await screen.findByRole('option', { name: 'K1' });
+    await waitFor(() => expect(document.querySelector('#katalog-riwayat option')).not.toBeNull());
     await user.type(screen.getByLabelText('Kode Produk'), 'k1');
     await user.click(screen.getByRole('button', { name: /Tampilkan/ }));
     await waitFor(() => expect(mockPost).toHaveBeenCalledWith('getRiwayatKode', { kode: 'K1' }));
