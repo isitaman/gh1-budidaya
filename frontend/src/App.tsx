@@ -11,6 +11,7 @@ import DistribusiPage from './features/distribusi/DistribusiPage';
 import PenerimaanPage from './features/penerimaan/PenerimaanPage';
 import PerpindahanPage from './features/perpindahan/PerpindahanPage';
 import SplittingPage from './features/splitting/SplittingPage';
+import StokKeluarPage from './features/stokkeluar/StokKeluarPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
@@ -38,7 +39,7 @@ function Gate() {
         <Route path="/penerimaan" element={<PenerimaanPage />} />
         <Route path="/perpindahan" element={<PerpindahanPage />} />
         <Route path="/splitting" element={<SplittingPage />} />
-        <Route path="/stokkeluar" element={<Placeholder title="Stok Keluar Lain" />} />
+        <Route path="/stokkeluar" element={<StokKeluarPage />} />
         <Route path="/opname" element={<Placeholder title="Opname" />} />
         <Route path="/minus" element={<Placeholder title="Stok Minus" />} />
         <Route path="/riwayat" element={<Placeholder title="Riwayat Kode" />} />

@@ -63,8 +63,9 @@ describe('SplittingPage', () => {
     await user.type(screen.getByLabelText('Qty Awal'), '5');
     await user.click(screen.getByRole('button', { name: /Tambah Item/ }));
     expect(screen.queryByRole('alert')).not.toBeInTheDocument();
-    const rows = screen.getAllByRole('row');
-    expect(within(rows[rows.length - 1]).getByText('0')).toBeInTheDocument();
+    const row = screen.getByRole('button', { name: 'Hapus item K1' }).closest('tr');
+    expect(row).not.toBeNull();
+    expect(within(row as HTMLElement).getByText('0')).toBeInTheDocument();
   });
 
   it('qtyAwal 0 ditolak', async () => {
