@@ -46,7 +46,7 @@ describe('OpnamePage', () => {
     baseMock();
     renderPage();
     const user = userEvent.setup();
-    await screen.findByText('Seedling', { exact: false }).catch(() => undefined);
+    await screen.findByText('Total Produk');
     await user.click(screen.getByRole('button', { name: /Tambah Baris/ }));
     await user.type(screen.getByLabelText('Kode baris 1'), 'K1');
     await screen.findByRole('option', { name: 'Wadah A' });
@@ -82,7 +82,7 @@ describe('OpnamePage', () => {
     await user.click(await screen.findByRole('button', { name: 'Edit opname K1 7' }));
     const dialog = await screen.findByRole('dialog');
     const sistem = within(dialog).getByLabelText('Stok Sistem (read-only)');
-    expect(sistem).toHaveValue(10);
+    expect(sistem).toHaveValue('10');
     expect(sistem).toHaveAttribute('readonly');
     const fisik = within(dialog).getByLabelText('Stok Fisik');
     await user.clear(fisik);
