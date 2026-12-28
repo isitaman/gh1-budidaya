@@ -51,7 +51,7 @@ function renderPage() {
 }
 
 async function isiForm(user: ReturnType<typeof userEvent.setup>) {
-  await screen.findByRole('option', { name: 'Wadah B' });
+  await screen.findAllByRole('option', { name: 'Wadah B' });
   await user.selectOptions(screen.getByLabelText('Wadah Asal'), 'Wadah A');
   await user.selectOptions(screen.getByLabelText('Wadah Tujuan'), 'Wadah B');
   await user.type(screen.getByLabelText('Kode'), 'K1');
@@ -65,7 +65,7 @@ describe('PerpindahanPage', () => {
   it('asal == tujuan ditolak tanpa panggil server', async () => {
     baseMock();
     renderPage();
-    await screen.findByRole('option', { name: 'Wadah B' });
+    await screen.findAllByRole('option', { name: 'Wadah B' });
     const user = userEvent.setup();
     await user.selectOptions(screen.getByLabelText('Wadah Asal'), 'Wadah A');
     await user.selectOptions(screen.getByLabelText('Wadah Tujuan'), 'Wadah A');

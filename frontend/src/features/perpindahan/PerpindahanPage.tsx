@@ -131,7 +131,6 @@ export default function PerpindahanPage() {
     setWadahTujuan(b.wadahTujuan);
     setItems(b.items.map(it => ({ kode: it.kode, qty: it.qty, catatan: it.catatan || '' })));
     setError('');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   }
 
   async function konfirmasiHapusBatch() {
