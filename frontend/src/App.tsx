@@ -6,6 +6,7 @@ import LoginPage from './pages/LoginPage';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
 import { ToastProvider } from './components/ToastProvider';
 import MasterPage from './features/master/MasterPage';
+import MonitoringPage from './features/monitoring/MonitoringPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
@@ -28,7 +29,7 @@ function Gate() {
     <AppShell user={{ email: user.email, nama: user.nama }} onLogout={logout}>
       <Routes>
         <Route path="/" element={<Navigate to="/monitoring" replace />} />
-        <Route path="/monitoring" element={<Placeholder title="Monitoring Stok" />} />
+        <Route path="/monitoring" element={<MonitoringPage />} />
         <Route path="/distribusi" element={<Placeholder title="Distribusi" />} />
         <Route path="/penerimaan" element={<Placeholder title="Penerimaan" />} />
         <Route path="/perpindahan" element={<Placeholder title="Perpindahan" />} />
