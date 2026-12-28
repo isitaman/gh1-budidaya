@@ -4,6 +4,8 @@ import AppShell from './components/AppShell';
 import Sprite from './components/Sprite';
 import LoginPage from './pages/LoginPage';
 import { AuthProvider, useAuth } from './auth/AuthProvider';
+import { ToastProvider } from './components/ToastProvider';
+import MasterPage from './features/master/MasterPage';
 
 const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
@@ -35,7 +37,7 @@ function Gate() {
         <Route path="/opname" element={<Placeholder title="Opname" />} />
         <Route path="/minus" element={<Placeholder title="Stok Minus" />} />
         <Route path="/riwayat" element={<Placeholder title="Riwayat Kode" />} />
-        <Route path="/master" element={<Placeholder title="Master Data" />} />
+        <Route path="/master" element={<MasterPage />} />
         <Route path="*" element={<Navigate to="/monitoring" replace />} />
       </Routes>
     </AppShell>
@@ -47,9 +49,11 @@ export default function App() {
     <QueryClientProvider client={queryClient}>
       <Sprite />
       <HashRouter>
-        <AuthProvider>
-          <Gate />
-        </AuthProvider>
+        <ToastProvider>
+          <AuthProvider>
+            <Gate />
+          </AuthProvider>
+        </ToastProvider>
       </HashRouter>
     </QueryClientProvider>
   );
