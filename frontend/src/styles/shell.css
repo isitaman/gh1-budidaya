@@ -1,0 +1,91 @@
+/* ============================================================
+   SHELL & KOMPONEN (gabungan desktop.css + mobile.css starter)
+   ============================================================ */
+@layer components {
+  /* ---- Kartu: hairline, tanpa bayangan ---- */
+  .card { @apply rounded-xl border border-line bg-white; }
+
+  /* ---- Tombol (padat, h-9) ---- */
+  .btn {
+    @apply inline-flex h-9 items-center justify-center gap-2 rounded-lg px-3.5 text-[13px]
+           font-semibold font-heading transition-[transform,box-shadow,background-color,color,border-color] duration-150 ease-out
+           focus:outline-none focus-visible:ring-2 focus-visible:ring-kelly/60
+           focus-visible:ring-offset-1 active:translate-y-px active:scale-[.99]
+           disabled:pointer-events-none disabled:opacity-50 motion-reduce:transition-none motion-reduce:active:translate-y-0 motion-reduce:active:scale-100;
+  }
+  .btn-primary {
+    @apply bg-royal bg-[linear-gradient(180deg,rgba(255,255,255,.12),rgba(255,255,255,0)_55%)] text-white
+           shadow-[inset_0_1px_0_rgba(255,255,255,.18),0_1px_2px_rgba(8,67,25,.20)]
+           hover:-translate-y-px hover:bg-royal-dark
+           hover:shadow-[inset_0_1px_0_rgba(255,255,255,.22),0_4px_10px_-2px_rgba(8,67,25,.35)];
+  }
+  .btn-accent {
+    @apply bg-mustard bg-[linear-gradient(180deg,rgba(255,255,255,.28),rgba(255,255,255,0)_55%)] text-ink
+           shadow-[inset_0_1px_0_rgba(255,255,255,.45),0_1px_2px_rgba(138,91,15,.22)]
+           hover:-translate-y-px hover:brightness-95
+           hover:shadow-[inset_0_1px_0_rgba(255,255,255,.5),0_4px_10px_-2px_rgba(138,91,15,.35)];
+  }
+  .btn-outline {
+    @apply border border-line bg-white text-ink
+           shadow-[0_1px_2px_rgba(31,42,36,.05)]
+           hover:-translate-y-px hover:border-kelly/60 hover:text-kelly-dark
+           hover:shadow-[0_4px_10px_-2px_rgba(100,167,11,.22)];
+  }
+  .btn-ghost { @apply text-mist hover:bg-royal-soft hover:text-royal; }
+  .btn-danger { @apply bg-red-600 text-white hover:bg-red-700; }
+  .btn-sm { @apply h-8 px-2.5 text-[12px]; }
+  .btn-xs { @apply h-7 px-2 text-[11.5px]; }
+
+  /* ---- Form ---- */
+  .label { @apply mb-1 block text-[12px] font-semibold text-ink; }
+  .input {
+    @apply w-full rounded-lg border border-line bg-white px-3 py-2 text-[13px] text-ink
+           placeholder:text-mist/60 outline-none transition
+           focus:border-kelly focus:ring-2 focus:ring-kelly/20
+           disabled:bg-canvas disabled:text-mist;
+  }
+  .input-error { @apply border-red-400 focus:border-red-500 focus:ring-red-200; }
+  .error-text { @apply mt-1 text-[11px] font-medium text-red-600; }
+
+  /* ---- Menu sidebar ---- */
+  .nav-label { @apply px-3 pb-1.5 pt-4 text-[9.5px] font-bold uppercase tracking-[.18em] text-white/60; }
+  .nav-item {
+    @apply relative flex items-center gap-2.5 rounded-lg px-3 py-[7px] text-[13px] font-medium
+           text-white/80 transition-colors duration-100 hover:bg-white/[.07] hover:text-white;
+  }
+  .nav-item:focus-visible { outline: 2px solid rgba(255,255,255,.8); outline-offset: -2px; }
+  .nav-item.active { @apply bg-white/[.12] font-semibold text-white; }
+  .nav-item.active::before {
+    content: '';
+    @apply absolute left-0 top-1.5 bottom-1.5 w-[3px] rounded-full;
+    background-image: linear-gradient(180deg, #64A70B, #E5A403);
+  }
+
+  /* ---- Tab segmented ---- */
+  .tab { @apply rounded-md px-2.5 py-1 text-[12px] font-semibold text-mist transition-colors hover:bg-white hover:text-ink; }
+  .tab.active { @apply bg-royal text-white hover:bg-royal; }
+  .tab:focus-visible { outline: 2px solid #64A70B; outline-offset: 1px; }
+}
+
+/* ============================================================
+   SIDEBAR: desktop bisa di-hide, mobile drawer overlay + backdrop
+   ============================================================ */
+#sidebar { transition: transform .28s cubic-bezier(.4, 0, .2, 1); }
+@media (min-width: 768px) {
+  body:not(.sidebar-hidden) #page { padding-left: 15rem; }
+  #page { transition: padding-left .28s cubic-bezier(.4, 0, .2, 1); }
+  body.sidebar-hidden #sidebar { transform: translateX(-100%); }
+  #backdrop { display: none !important; }
+}
+@media (max-width: 767.98px) {
+  #sidebar { transform: translateX(-100%); box-shadow: 0 0 60px rgba(8,67,25,.45); }
+  body.sidebar-open #sidebar { transform: translateX(0); }
+}
+
+/* Scrollbar tipis */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-thumb { background: #C4D2BC; border-radius: 6px; }
+::-webkit-scrollbar-thumb:hover { background: #A9BBA3; }
+::-webkit-scrollbar-track { background: transparent; }
+
+* { -webkit-tap-highlight-color: transparent; }

@@ -1,0 +1,13 @@
+/* ============================================================
+   PATTERN ASLI PATTERN.ai (aset dari starter/src/assets/patterns)
+   ============================================================ */
+.bg-p1 { background-image: url("../assets/patterns/p1.svg"); background-size: 91px 174px; }
+.bg-p2 { background-image: url("../assets/patterns/p2.svg"); background-size: 120px 150px; background-repeat: no-repeat; background-position: center; }
+.bg-p3 { background-image: url("../assets/patterns/p3.svg"); background-size: 200px 200px; background-repeat: no-repeat; background-position: center; }
+.bg-p4 { background-image: url("../assets/patterns/p4.svg"); background-size: 95px 95px; }
+
+.bg-p1 { --thumb: 34px 65px; }
+.bg-p2 { --thumb: 40px 50px; }
+.bg-p3 { --thumb: 70px 70px; }
+.bg-p4 { --thumb: 48px 48px; }
+.bg-tile { background-size: var(--thumb, 48px 48px); background-repeat: repeat; background-position: center; }

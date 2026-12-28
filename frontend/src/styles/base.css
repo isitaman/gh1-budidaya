@@ -1,0 +1,17 @@
+/* ============================================================
+   KOMPONEN BERSAMA (token dari starter JAVINA)
+   ============================================================ */
+@layer components {
+  /* ---- Badge ---- */
+  .badge { @apply inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-[10.5px] font-semibold font-heading; }
+  .badge-success { @apply bg-kelly-soft text-royal; }
+  .badge-warning { @apply bg-mustard-soft text-mustard-dark; }
+  .badge-neutral { @apply bg-canvas text-mist ring-1 ring-line; }
+  .badge-danger { @apply bg-red-50 text-red-700 ring-1 ring-red-200; }
+
+  /* ---- Micro-label khas: uppercase, tracking lebar ---- */
+  .micro { @apply text-[10px] font-bold uppercase tracking-[.16em] text-mist/80 font-heading; }
+
+  /* ---- Angka data: tabular ---- */
+  .num { font-variant-numeric: tabular-nums; }
+}

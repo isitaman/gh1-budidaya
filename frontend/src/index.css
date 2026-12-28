@@ -1,0 +1,14 @@
+@import './styles/patterns.css';
+@import './styles/base.css';
+@import './styles/shell.css';
+@import './styles/app.css';
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html, body, #root { @apply min-h-screen; }
+  body { @apply bg-canvas font-sans text-[13.5px] text-ink antialiased; }
+  :focus-visible { @apply outline-none; }
+}

@@ -1,0 +1,25 @@
+/* ============================================================
+   KOMPONEN DATA (tabel, pagination, skeleton) — token starter
+   ============================================================ */
+@layer components {
+  .tbl-wrap { @apply overflow-x-auto; }
+  .tbl { @apply w-full border-collapse text-[12.5px]; }
+  .tbl th {
+    @apply sticky top-0 z-[1] whitespace-nowrap border-b border-line bg-canvas/95 px-3 py-2 text-left
+           font-heading text-[10.5px] font-bold uppercase tracking-[.1em] text-mist;
+  }
+  .tbl td { @apply border-b border-line/70 px-3 py-2 align-top text-ink; }
+  .tbl tbody tr:hover td { @apply bg-canvas/60; }
+  .tbl .num { @apply text-right; }
+  .neg { @apply text-red-600 font-semibold; }
+  .pos { @apply text-royal font-semibold; }
+
+  .skeleton { @apply animate-pulse rounded-md bg-line/70; }
+  .link-btn { @apply font-semibold text-royal underline-offset-2 hover:underline; }
+}
+
+@keyframes toastIn {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.toast-item { animation: toastIn .2s ease both; }
