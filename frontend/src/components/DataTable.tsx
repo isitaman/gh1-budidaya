@@ -25,7 +25,7 @@ type Props<T> = {
   toolbar?: React.ReactNode;
 };
 
-export default function DataTable<T extends Record<string, unknown>>({
+export default function DataTable<T>({
   columns,
   rows,
   rowKey,
@@ -47,7 +47,7 @@ export default function DataTable<T extends Record<string, unknown>>({
     if (!term) return rows;
     return rows.filter(r =>
       columns.some(c => {
-        const text = c.searchText ? c.searchText(r) : c.render ? '' : String(r[c.key] ?? '');
+        const text = c.searchText ? c.searchText(r) : c.render ? '' : String((r as Record<string, unknown>)[c.key] ?? '');
         return text.toLowerCase().includes(term);
       })
     );
@@ -100,7 +100,7 @@ export default function DataTable<T extends Record<string, unknown>>({
               <tr key={rowKey(r)}>
                 {columns.map(c => (
                   <td key={c.key} className={(c.align === 'right' ? 'num ' : c.align === 'center' ? 'text-center ' : '') + (c.className || '')}>
-                    {c.render ? c.render(r) : String(r[c.key] ?? '')}
+                    {c.render ? c.render(r) : String((r as Record<string, unknown>)[c.key] ?? '')}
                   </td>
                 ))}
               </tr>

@@ -20,16 +20,6 @@ const queryClient = new QueryClient({
   defaultOptions: { queries: { retry: false, refetchOnWindowFocus: false } }
 });
 
-function Placeholder({ title }: { title: string }) {
-  return (
-    <div>
-      <p className="micro mb-0.5">Modul</p>
-      <h1 className="font-heading text-xl font-extrabold tracking-tight">{title}</h1>
-      <div className="card mt-4 p-5 text-[12.5px] text-mist">Halaman ini sedang disiapkan.</div>
-    </div>
-  );
-}
-
 function Gate() {
   const { user, logout } = useAuth();
   if (!user) return <LoginPage />;
